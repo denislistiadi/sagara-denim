@@ -10,16 +10,16 @@ import DropdownMenuItem from "@/components/ui/DropdownMenuItem.vue";
 import DropdownMenuLabel from "@/components/ui/DropdownMenuLabel.vue";
 import DropdownMenuSeparator from "@/components/ui/DropdownMenuSeparator.vue";
 import DropdownMenuTrigger from "@/components/ui/DropdownMenuTrigger.vue";
-import { DEMO_USER, sessionUser } from "@/lib/auth";
+import { sessionUser } from "@/lib/auth";
 import { USER_ROLE_LABELS } from "@/lib/labels";
 
 const page = usePage();
 const loggingOut = ref(false);
 
-const authUser = computed(() => sessionUser(page.props as Record<string, unknown>));
-const user = computed(() => authUser.value ?? DEMO_USER);
-const isDemo = computed(() => authUser.value === null);
-const roleLabel = computed(() => USER_ROLE_LABELS[user.value.role]);
+const user = computed(() => sessionUser(page.props as Record<string, unknown>));
+const roleLabel = computed(() =>
+  user.value ? USER_ROLE_LABELS[user.value.role] : "",
+);
 
 function handleLogout() {
   if (loggingOut.value) {
@@ -27,12 +27,6 @@ function handleLogout() {
   }
 
   loggingOut.value = true;
-
-  if (isDemo.value) {
-    router.visit("/");
-    loggingOut.value = false;
-    return;
-  }
 
   router.post("/logout", {}, {
     onFinish: () => {
@@ -43,7 +37,7 @@ function handleLogout() {
 </script>
 
 <template>
-  <DropdownMenu>
+  <DropdownMenu v-if="user">
     <DropdownMenuTrigger as-child>
       <button
         type="button"

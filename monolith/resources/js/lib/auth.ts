@@ -1,22 +1,12 @@
 import type { UserRole } from "@/types";
 
 export interface SessionUser {
-  id?: string | number;
+  id: string;
   name: string;
   email: string;
   role: UserRole;
+  is_active: boolean;
 }
-
-/**
- * Pengguna contoh agar halaman design system tetap bisa dirender sebelum
- * modul autentikasi (Tahap 4) tersedia.
- */
-export const DEMO_USER: SessionUser = {
-  id: "demo",
-  name: "Pengguna Demo",
-  email: "demo@sagara.local",
-  role: "admin",
-};
 
 export function sessionUser(
   props: Record<string, unknown>,

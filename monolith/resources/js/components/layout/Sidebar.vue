@@ -5,7 +5,7 @@ import { mdiClose } from "@mdi/js";
 import BrandMark from "@/components/BrandMark.vue";
 import Icon from "@/components/Icon.vue";
 import SidebarLink from "@/components/layout/SidebarLink.vue";
-import { DEMO_USER, sessionUser } from "@/lib/auth";
+import { sessionUser } from "@/lib/auth";
 import { DOCS_NAV, isNavActive, MAIN_NAV } from "@/lib/navigation";
 import { useMediaQuery } from "@/lib/composables/useMediaQuery";
 
@@ -23,15 +23,15 @@ const page = usePage();
 const isMobile = useMediaQuery("(max-width: 959px)");
 
 const pathname = computed(() => page.url.split("?")[0] ?? page.url);
-const user = computed(
-  () => sessionUser(page.props as Record<string, unknown>) ?? DEMO_USER,
-);
+const user = computed(() => sessionUser(page.props as Record<string, unknown>));
 const showLabels = computed(() => props.expanded || isMobile.value);
 const rail = computed(() => !showLabels.value);
 const hiddenOnMobile = computed(() => isMobile.value && !props.mobileOpen);
 const navItems = computed(() =>
   MAIN_NAV.filter(
-    (item) => !item.roles || item.roles.includes(user.value.role),
+    (item) =>
+      !item.roles ||
+      (user.value !== null && item.roles.includes(user.value.role)),
   ),
 );
 </script>
