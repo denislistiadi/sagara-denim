@@ -1,4 +1,19 @@
 @import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/shell.css';
+@import './styles/ui.css';
+@import './styles/select.css';
+@import './styles/datepicker.css';
+@import './styles/overlays.css';
+@import './styles/dashboard.css';
+@import './styles/auth.css';
+@import './styles/orders.css';
+@import './styles/queue.css';
+@import './styles/materials.css';
+@import './styles/reports.css';
+@import './styles/docs.css';
+@import './styles/gallery.css';
+@import './styles/patterns.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -7,7 +22,8 @@
 @source '../**/*.ts';
 @source '../**/*.vue';
 
-@theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+:root {
+    --font-plus-jakarta: 'Plus Jakarta Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
 }
