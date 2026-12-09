@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('production_order_items', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->foreignUuid('production_order_id')->constrained('production_orders')->cascadeOnDelete();
+            $table->foreignUuid('product_id')->constrained('products')->restrictOnDelete();
+            $table->unsignedInteger('quantity');
+            $table->text('notes')->nullable();
+            $table->timestamps();
+
+            $table->index('production_order_id');
+            $table->index('product_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('production_order_items');
+    }
+};
