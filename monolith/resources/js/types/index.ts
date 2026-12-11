@@ -52,6 +52,8 @@ export type {
   MaterialInventorySummary,
   MaterialListResponse,
   MaterialSummary,
+  ProductionOrderOption,
+  ProductionOrderOptionListResponse,
   ProductionOrderRef,
   StockMovement,
   StockMovementListResponse,

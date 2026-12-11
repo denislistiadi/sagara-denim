@@ -1,5 +1,7 @@
 import type {
   MaterialSummary,
+  ProductionOrderOption,
+  ProductionOrderOptionListResponse,
   StockStatus,
   UserRole,
 } from "@/types";
@@ -46,4 +48,48 @@ export function stockProgress(material: MaterialSummary): number {
   }
 
   return Math.min(100, Math.max(0, Math.round((stock / minimum) * 100)));
+}
+
+/**
+ * Ambil opsi perintah produksi yang belum diarsipkan untuk combobox mutasi.
+ */
+export async function fetchProductionOrderOptions(
+  search?: string,
+): Promise<ProductionOrderOption[]> {
+  const params = new URLSearchParams();
+
+  if (search && search.trim() !== "") {
+    params.set("search", search.trim());
+  }
+
+  const query = params.toString();
+  const response = await fetch(
+    `/options/production-orders${query === "" ? "" : `?${query}`}`,
+    {
+      headers: {
+        Accept: "application/json",
+        "X-Requested-With": "XMLHttpRequest",
+      },
+      credentials: "same-origin",
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("Daftar perintah produksi gagal dimuat.");
+  }
+
+  const data = (await response.json()) as ProductionOrderOptionListResponse;
+
+  return data.items;
+}
+
+/**
+ * Ambil pesan error pertama dari objek error validasi Inertia.
+ */
+export function firstFormError(errors: Record<string, string>): string | null {
+  const first = Object.values(errors).find(
+    (message) => typeof message === "string" && message.length > 0,
+  );
+
+  return first ?? null;
 }

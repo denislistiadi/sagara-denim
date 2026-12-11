@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DesignSystemController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OptionController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
@@ -35,6 +36,10 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
         ->name('customers.index');
     Route::get('/produk', [ProductController::class, 'index'])
         ->name('products.index');
+    Route::get('/bahan', [MaterialController::class, 'index'])
+        ->name('materials.index');
+    Route::get('/bahan/{material}', [MaterialController::class, 'show'])
+        ->name('materials.show');
 
     Route::get('/options/users', [OptionController::class, 'users'])
         ->name('options.users');
@@ -42,6 +47,13 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
         ->name('options.customers');
     Route::get('/options/products', [OptionController::class, 'products'])
         ->name('options.products');
+    Route::get('/options/production-orders', [OptionController::class, 'productionOrders'])
+        ->name('options.production-orders');
+
+    Route::middleware('role:admin,operator')->group(function () {
+        Route::post('/bahan/{material}/movements', [MaterialController::class, 'storeMovement'])
+            ->name('materials.movements.store');
+    });
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/pengguna', [UserController::class, 'index'])
@@ -68,5 +80,10 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
             ->name('products.update');
         Route::delete('/produk/{product}', [ProductController::class, 'destroy'])
             ->name('products.destroy');
+
+        Route::post('/bahan', [MaterialController::class, 'store'])
+            ->name('materials.store');
+        Route::patch('/bahan/{material}', [MaterialController::class, 'update'])
+            ->name('materials.update');
     });
 });
