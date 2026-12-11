@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DesignSystemController;
+use App\Http\Controllers\OptionController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -26,4 +30,43 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
         ->name('design-system.komponen');
     Route::get('/design-system/pola', [DesignSystemController::class, 'pola'])
         ->name('design-system.pola');
+
+    Route::get('/pelanggan', [CustomerController::class, 'index'])
+        ->name('customers.index');
+    Route::get('/produk', [ProductController::class, 'index'])
+        ->name('products.index');
+
+    Route::get('/options/users', [OptionController::class, 'users'])
+        ->name('options.users');
+    Route::get('/options/customers', [OptionController::class, 'customers'])
+        ->name('options.customers');
+    Route::get('/options/products', [OptionController::class, 'products'])
+        ->name('options.products');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/pengguna', [UserController::class, 'index'])
+            ->name('users.index');
+        Route::post('/pengguna', [UserController::class, 'store'])
+            ->name('users.store');
+        Route::patch('/pengguna/{user}', [UserController::class, 'update'])
+            ->name('users.update');
+        Route::delete('/pengguna/{user}', [UserController::class, 'destroy'])
+            ->name('users.destroy');
+        Route::post('/pengguna/{user}/reset-password', [UserController::class, 'resetPassword'])
+            ->name('users.reset-password');
+
+        Route::post('/pelanggan', [CustomerController::class, 'store'])
+            ->name('customers.store');
+        Route::patch('/pelanggan/{customer}', [CustomerController::class, 'update'])
+            ->name('customers.update');
+        Route::delete('/pelanggan/{customer}', [CustomerController::class, 'destroy'])
+            ->name('customers.destroy');
+
+        Route::post('/produk', [ProductController::class, 'store'])
+            ->name('products.store');
+        Route::patch('/produk/{product}', [ProductController::class, 'update'])
+            ->name('products.update');
+        Route::delete('/produk/{product}', [ProductController::class, 'destroy'])
+            ->name('products.destroy');
+    });
 });

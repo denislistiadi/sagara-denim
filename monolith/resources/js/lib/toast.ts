@@ -64,6 +64,9 @@ export function toastFromFlash(flash: FlashData | null | undefined) {
       description: flash.toast.description,
       variant: flash.toast.variant ?? "success",
     });
+
+    // Toast terstruktur sudah mewakili pesan flash; jangan tampilkan ganda.
+    return;
   }
 
   const variants: ToastVariant[] = ["success", "error", "info"];
