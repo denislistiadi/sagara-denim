@@ -15,6 +15,13 @@ export interface ProductionReportFilters {
   order_id: string | null;
 }
 
+/** Filter halaman laporan, termasuk query pagination yang dipakai URL. */
+export interface ProductionReportPageFilters extends ProductionReportFilters {
+  order_code: string | null;
+  page: number;
+  page_size: number;
+}
+
 export interface ProductionReportSummary {
   total_output: number;
   total_reject: number;

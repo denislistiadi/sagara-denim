@@ -11,7 +11,9 @@
 
 .report-filter-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(190px, 0.7fr) auto;
+  grid-template-columns:
+    minmax(0, 1.25fr) minmax(170px, 0.6fr) minmax(190px, 0.9fr)
+    auto;
   align-items: end;
   gap: 12px;
 }
@@ -32,8 +34,16 @@
 }
 
 .report-filter-date,
-.report-filter-select {
+.report-filter-select,
+.report-filter-order {
   width: 100%;
+}
+
+.report-filter-note {
+  margin: 10px 0 0;
+  color: #b91c1c;
+  font-size: 0.72rem;
+  line-height: 1.5;
 }
 
 .report-filter-actions {

@@ -68,6 +68,7 @@ export type {
   ProductionReportFilters,
   ProductionReportLog,
   ProductionReportLogList,
+  ProductionReportPageFilters,
   ProductionReportResponse,
   ProductionReportStage,
   ProductionReportSummary,
