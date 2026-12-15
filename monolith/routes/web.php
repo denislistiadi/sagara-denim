@@ -6,6 +6,7 @@ use App\Http\Controllers\DesignSystemController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OptionController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductionOrderController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,18 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
     Route::get('/bahan/{material}', [MaterialController::class, 'show'])
         ->name('materials.show');
 
+    Route::get('/perintah-produksi', [ProductionOrderController::class, 'index'])
+        ->name('orders.index');
+    Route::get('/perintah-produksi/{order}', [ProductionOrderController::class, 'show'])
+        ->name('orders.show');
+    Route::get('/antrean-produksi', [ProductionOrderController::class, 'queue'])
+        ->name('orders.queue');
+
+    Route::patch('/perintah-produksi/{order}/status', [ProductionOrderController::class, 'updateStatus'])
+        ->name('orders.status');
+    Route::post('/perintah-produksi/{order}/logs', [ProductionOrderController::class, 'storeLog'])
+        ->name('orders.logs');
+
     Route::get('/options/users', [OptionController::class, 'users'])
         ->name('options.users');
     Route::get('/options/customers', [OptionController::class, 'customers'])
@@ -53,6 +66,11 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
     Route::middleware('role:admin,operator')->group(function () {
         Route::post('/bahan/{material}/movements', [MaterialController::class, 'storeMovement'])
             ->name('materials.movements.store');
+
+        Route::post('/perintah-produksi', [ProductionOrderController::class, 'store'])
+            ->name('orders.store');
+        Route::patch('/perintah-produksi/{order}', [ProductionOrderController::class, 'update'])
+            ->name('orders.update');
     });
 
     Route::middleware('role:admin')->group(function () {
@@ -85,5 +103,8 @@ Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
             ->name('materials.store');
         Route::patch('/bahan/{material}', [MaterialController::class, 'update'])
             ->name('materials.update');
+
+        Route::delete('/perintah-produksi/{order}', [ProductionOrderController::class, 'destroy'])
+            ->name('orders.destroy');
     });
 });

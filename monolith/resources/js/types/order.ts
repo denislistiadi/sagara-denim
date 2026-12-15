@@ -93,6 +93,15 @@ export interface ProductionOrderListResponse {
   total_pages: number;
 }
 
+export interface ProductionOrderListFilters {
+  search: string;
+  status: OrderStatus | null;
+  priority: Priority | null;
+  customer_id: string | null;
+  page: number;
+  page_size: number;
+}
+
 export interface ProductionQueueStage {
   status: OrderStatus;
   order_count: number;
@@ -104,6 +113,12 @@ export interface ProductionQueueResponse {
   stages: ProductionQueueStage[];
   total_orders: number;
   total_quantity: number;
+}
+
+export interface ProductionQueueFilters {
+  search: string;
+  priority: Priority | null;
+  limit_per_stage: number;
 }
 
 export interface ProductionStatusUpdateInput {

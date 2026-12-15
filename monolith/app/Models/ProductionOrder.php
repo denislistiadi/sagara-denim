@@ -67,17 +67,24 @@ class ProductionOrder extends Model
 
     public function items(): HasMany
     {
-        return $this->hasMany(ProductionOrderItem::class, 'production_order_id')->orderBy('created_at');
+        return $this->hasMany(ProductionOrderItem::class, 'production_order_id')
+            ->orderBy('created_at')
+            ->orderBy('id');
     }
 
     public function statusHistory(): HasMany
     {
-        return $this->hasMany(OrderStatusHistory::class, 'production_order_id')->orderBy('created_at');
+        return $this->hasMany(OrderStatusHistory::class, 'production_order_id')
+            ->orderBy('created_at')
+            ->orderBy('id');
     }
 
     public function productionLogs(): HasMany
     {
-        return $this->hasMany(ProductionLog::class, 'production_order_id')->orderBy('log_date');
+        return $this->hasMany(ProductionLog::class, 'production_order_id')
+            ->orderBy('log_date')
+            ->orderBy('created_at')
+            ->orderBy('id');
     }
 
     public function stockMovements(): HasMany
