@@ -347,7 +347,7 @@
   font-weight: 600;
 }
 
-.ds-pagination-btn:hover:not(:disabled) {
+.ds-pagination-btn:hover:not(:disabled):not(.ds-pagination-btn-active) {
   background: #f9fafb;
   border-color: #d1d5db;
 }
@@ -359,6 +359,12 @@
 .ds-pagination-btn-active {
   border-color: var(--ds-primary);
   background: var(--ds-primary);
+  color: #fff;
+}
+
+.ds-pagination-btn-active:hover:not(:disabled) {
+  border-color: var(--ds-primary-hover);
+  background: var(--ds-primary-hover);
   color: #fff;
 }
 
