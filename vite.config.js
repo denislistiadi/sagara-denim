@@ -25,6 +25,36 @@ export default defineConfig({
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
         },
     },
+    build: {
+        rollupOptions: {
+            output: {
+                manualChunks(id) {
+                    const moduleId = id.replaceAll('\\', '/');
+
+                    if (!moduleId.includes('/node_modules/')) {
+                        return undefined;
+                    }
+
+                    if (moduleId.includes('/node_modules/reka-ui/')) {
+                        return 'vendor-reka-ui';
+                    }
+
+                    if (moduleId.includes('/node_modules/@inertiajs/')) {
+                        return 'vendor-inertia';
+                    }
+
+                    if (
+                        moduleId.includes('/node_modules/vue/') ||
+                        moduleId.includes('/node_modules/@vue/')
+                    ) {
+                        return 'vendor-vue';
+                    }
+
+                    return undefined;
+                },
+            },
+        },
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],
