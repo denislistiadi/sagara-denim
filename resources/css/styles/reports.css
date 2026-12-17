@@ -51,20 +51,6 @@
   justify-content: flex-end;
 }
 
-.report-filter-period {
-  margin: 12px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid #f3f4f6;
-  color: var(--ds-text-muted);
-  font-size: 0.72rem;
-  line-height: 1.5;
-}
-
-.report-filter-period strong {
-  color: var(--ds-text);
-  font-weight: 700;
-}
-
 .report-summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

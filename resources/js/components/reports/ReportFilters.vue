@@ -11,7 +11,6 @@ import SelectContent from "@/components/ui/SelectContent.vue";
 import SelectItem from "@/components/ui/SelectItem.vue";
 import SelectTrigger from "@/components/ui/SelectTrigger.vue";
 import SelectValue from "@/components/ui/SelectValue.vue";
-import { formatDateRange } from "@/lib/date";
 import { PRODUCTION_STAGE_OPTIONS } from "@/lib/labels";
 import { fetchProductionOrderOptions } from "@/lib/materials";
 import type { ProductionOrderOption, ProductionStage } from "@/types";
@@ -174,10 +173,6 @@ onMounted(() => {
 
     <p v-if="ordersError" class="report-filter-note" role="alert">
       {{ ordersError }}
-    </p>
-
-    <p class="report-filter-period">
-      Periode aktif: <strong>{{ formatDateRange(range.start, range.end) }}</strong>
     </p>
   </section>
 </template>
