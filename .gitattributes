@@ -1,5 +1,11 @@
-# Pastikan script shell tetap LF agar dapat dijalankan di container Linux.
-*.sh text eol=lf
-*.ps1 text eol=lf
-Dockerfile text eol=lf
-*.yml text eol=lf
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore

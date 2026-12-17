@@ -1,61 +1,23 @@
-# Dependencies
-node_modules/
-frontend/node_modules/
-
-# Next.js
-frontend/.next/
-frontend/out/
-frontend/.vercel/
-next-env.d.ts
-
-# Build & cache
-dist/
-build/
-*.tsbuildinfo
-
-# Coverage
-backend/.coverage
-backend/htmlcov/
-frontend/coverage/
-
-# Playwright
-frontend/test-results/
-frontend/playwright-report/
-frontend/blob-report/
-
-# Environment
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
 .env
-.env.*
-!.env.example
-!deploy/.env.production.example
-!deploy/.env.local.example
-frontend/.env*.local
-backend/.env
-deploy/.env.production
-deploy/.env.local
-
-# Backup lokal
-backend/backups/
-backups/
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Python / FastAPI (rencana)
-backend/.venv/
-backend/venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-
-# Editor & OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/auth.json
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
