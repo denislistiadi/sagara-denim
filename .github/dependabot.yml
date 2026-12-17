@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /frontend
+    directory: /
     schedule:
       interval: weekly
       day: monday
@@ -16,12 +16,12 @@ updates:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     groups:
-      frontend-minor-patch:
+      npm-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
 
-  - package-ecosystem: pip
-    directory: /backend
+  - package-ecosystem: composer
+    directory: /
     schedule:
       interval: weekly
       day: monday
@@ -31,7 +31,7 @@ updates:
     commit-message:
       prefix: chore(deps)
     groups:
-      backend-minor-patch:
+      composer-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
 
