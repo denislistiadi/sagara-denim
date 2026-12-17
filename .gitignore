@@ -21,3 +21,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Hasil skrip packaging shared hosting
+/dist-hosting/
